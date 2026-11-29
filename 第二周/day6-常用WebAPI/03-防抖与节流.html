@@ -215,7 +215,7 @@
 
 
 
-    卡住再看 ↓
+    // 卡住再看 ↓
     function throttleFull(fn, interval = 300) {
       let last = 0
       let timer = null
@@ -239,6 +239,15 @@
     // 练习4（口答）：防抖和节流的区别？各自用在哪？
     // 练习5（口答）：为什么手写函数里要用闭包保存 timer？（不用闭包会怎样）
     // 答案：不用闭包，每次调用都会新建一个 timer，就"记不住"上一次的定时器，防抖失效
+
+    function debounce(fn,delay){
+      let timer=number;
+      return ([...args])=>{
+        setTimeout(() => {
+          fn.apply(this,args)
+        }, delay);
+      }
+    }
   </script>
 </body>
 </html>

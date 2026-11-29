@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <title>简历 · 前端开发</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #e9ecef;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+        "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== A4 纸张 ===== */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 14mm 16mm;
+      margin: 20px auto;
+      background: #fff;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    /* ===== 顶部：姓名 + 联系方式 ===== */
+    .header {
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0 0 4px;
+    }
+
+    .intent {
+      font-size: 13px;
+      color: #444;
+      margin: 0 0 6px;
+    }
+
+    .contact {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .contact a {
+      color: #0b5cad;
+      text-decoration: none;
+    }
+
+    .contact span {
+      margin-right: 14px;
+    }
+
+    /* ===== 章节 ===== */
+    section {
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 7px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #c8c8c8;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== 条目 ===== */
+    .item {
+      margin-bottom: 10px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .item-date {
+      font-size: 12px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .tech {
+      font-size: 12px;
+      color: #555;
+      margin: 3px 0 4px;
+    }
+
+    ul {
+      margin: 4px 0 0;
+      padding-left: 17px;
+    }
+
+    li {
+      margin-bottom: 3.5px;
+    }
+
+    li::marker {
+      color: #666;
+    }
+
+    b {
+      font-weight: 600;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      background: #f2f3f5;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    /* 技能表：两列对齐，省空间 */
+    .skills {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 3px 10px;
+      font-size: 12.5px;
+    }
+
+    .skills dt {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .skills dd {
+      margin: 0;
+      color: #222;
+    }
+
+    /* ===== 屏幕上的打印提示（打印时隐藏） ===== */
+    .tip {
+      max-width: 210mm;
+      margin: 16px auto -6px;
+      padding: 10px 14px;
+      background: #fffbe6;
+      border: 1px solid #ffe58f;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #614700;
+      line-height: 1.7;
+    }
+
+    .tip b {
+      color: #000;
+    }
+
+    /* ===== 打印样式 ===== */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 12mm 15mm;
+        box-shadow: none;
+      }
+
+      .tip {
+        display: none !important;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+
+      .item {
+        break-inside: avoid;
+      }
+    }
+
+    .page {
+      font-size: 13.5px;
+      line-height: 1.68;
+      padding: 16mm 17mm;
+    }
+
+    .name {
+      font-size: 26px;
+    }
+
+    section {
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin-bottom: 9px;
+    }
+
+    .item {
+      margin-bottom: 13px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div class="page">
+
+    <!-- ========== 头部 ========== -->
+    <div class="header">
+      <p class="name">【王力伟】</p>
+      <p class="intent">求职意向：前端开发/全栈开发（实习 / 2027 届）　·　到岗时间：随时，每周可到岗 5 天</p>
+      <div class="contact">
+        <span>📱 【15827867898】</span>
+        <span>✉️ 【2276186150@qq.com】</span>
+        <span>💻 <a href="https://github.com/niuyeyeyeyeye">github.com/niuyeyeyeyeye</a></span>
+        <br />
+        <span>🔗 在线作品：<a href="https://shuati-ledger-j52e.vercel.app">shuati-ledger-j52e.vercel.app</a></span>
+      </div>
+    </div>
+
+    <!-- ========== 教育背景 ========== -->
+    <section>
+      <h2>教育背景</h2>
+      <div class="item-head">
+        <span class="item-title">【湖北工业大学工程技术学院】　【计算机科学与技术】　本科</span>
+        <span class="item-date">2025.09 – 2027.06</span>
+      </div>
+    </section>
+
+    <!-- ========== 专业技能 ========== -->
+    <section>
+      <h2>专业技能</h2>
+      <dl class="skills">
+        <dt>前端</dt>
+        <dd>React 19（Hooks / Context / 性能优化）、Next.js 16 App Router（Server Component / Server Action）、TypeScript、HTML5 /
+          CSS3（Flexbox / Grid / CSS Modules / 响应式）</dd>
+        <dt>服务端</dt>
+        <dd>Prisma 7（数据建模 / 迁移 / 聚合查询）、PostgreSQL</dd>
+        <dt>工程化</dt>
+        <dd>Git（commit 规范）、Prettier（.prettierrc 配置 + format 脚本）、ESLint、Vite、Vercel 部署</dd>
+        <dt>基础</dt>
+        <dd>LeetCode 50+ 题</dd>
+      </dl>
+    </section>
+
+    <!-- ========== 项目经历 ========== -->
+    <section>
+      <h2>项目经历</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">刷题账本　·　个人全栈项目</span>
+          <span class="item-date">2026.11 – 至今</span>
+        </div>
+        <div class="tech">
+          技术栈：Next.js 16 · TypeScript · Prisma 7 · PostgreSQL (Neon) · Vercel　｜　
+          源码：<a href="https://github.com/niuyeyeyeyeye/shuati-ledger">github.com/niuyeyeyeyeye/shuati-ledger</a>
+        </div>
+        <ul>
+          <li>
+            <b>数据建模</b>：设计 <code>Problem</code> / <code>Attempt</code> 一对多模型（级联删除 + 为 `problemId` 建索引支撑级联删除，删除 1000 条练习记录耗时从 X 降到 Y）；
+            主键 <code>id</code> 与业务标识 <code>leetcodeId</code> 分离，使无题号的手写题也能录入；
+            用 Prisma 7 + driver adapter 接入 Neon Postgres，本地与线上共用同一套库。
+          </li>
+          <li>
+            <b>筛选与取数</b>：列表页支持专题 / 难度 / 状态三维筛选，筛选条件存入 <b>URL</b>；
+            Server Component 直接读取 <code>searchParams</code> 查库，刷新、分享、前进后退均不丢状态。
+          </li>
+          <li>
+            <b>写入链路</b>：用 <b>Server Action</b> + <code>useTransition</code> 实现「记一次练习」，
+            写入后以 <code>revalidatePath</code> 触发服务端重新取数；
+            错误原因拆分为自由文本 <code>memo</code> 与可聚合枚举 <code>pitfallTag</code> 两个字段，便于后续按类型统计。
+          </li>
+          <li>
+            <b>部署与运维</b>：Vercel 部署 Next.js 应用，Neon 托管 PostgreSQL 作唯一数据源；
+            通过 <code>postinstall</code> 挂钩 <code>prisma generate</code>，解决 serverless 构建环境
+            缺失 Prisma Client 的问题；<code>.gitignore</code> 隔离 <code>.env</code> 与生成目录，
+            避免连接串泄露。
+          </li>
+          <li>
+            <b>校验与容错</b>：表单提交在 Server Action 内<b>二次校验</b>（不信任前端），
+            对 Prisma 唯一约束冲突（题号重复）返回友好提示；详情页对不存在的 id 返回 404。
+          </li>
+          <li>
+            <b>交互细节</b>：表单采用受控组件 + <code>useTransition</code> 的 pending 状态，
+            提交中禁用按钮防重复提交；成功后清空表单，列表由服务端数据驱动刷新，无需手动 refetch。
+          </li>
+          <li>
+            <b>问题排查</b>：① <code>prisma</code> 的 <code>latest</code> 标签指向 RC 版本，导致 CLI 与 client
+            大版本不一致，查 <code>dist-tags</code> 后固定到稳定版；② Next 16 的
+            <code>Cache Components</code> 导致构建期预渲染失败（本地 <code>dev</code> 正常、线上
+            <code>build</code> 失败），定位到动态数据未置于 <code>Suspense</code> 边界内，改为关闭该特性。
+          </li>
+        </ul>
+      </div>
+
+      <!-- 如果有第二个项目，复制上面这个 <div class="item"> 结构 -->
+    </section>
+
+  </div>
+
+</body>
+
+</html>
