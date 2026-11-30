@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <title>Day6-3 防抖与节流</title>
 </head>
+
 <body>
   <h1>Day6-3：防抖（debounce）与节流（throttle）</h1>
   <p>打开控制台（F12 → Console）。<b>这两个手写函数是大厂面试高频题，必须能默写。</b></p>
@@ -157,10 +159,10 @@
     // ========================================
     // 练习1：合上文件，凭记忆默写 debounce，然后对比上面的实现
 
-    function debounce(fn,delay = 300){
-      timer =null;
-      return function(...args){
-        if(timer){
+    function debounce(fn, delay = 300) {
+      timer = null;
+      return function (...args) {
+        if (timer) {
           clearTimeout(timer)
         }
         timer = setTimeout((args) => {
@@ -173,18 +175,18 @@
 
     // 练习2：默写 throttle 时间戳版
 
-    function throttle(fn,interval=300){
+    function throttle(fn, interval = 300) {
       let last = 0
-      return function(...args){
-      let now = Date.now()
-      if(now-last>interval){
-        setTimeout(() => {
-          fn.apply(this,args)
-        }, timeout);
-        last = now
-      }else{
-        return
-      }
+      return function (...args) {
+        let now = Date.now()
+        if (now - last > interval) {
+          setTimeout(() => {
+            fn.apply(this, args)
+          }, timeout);
+          last = now
+        } else {
+          return
+        }
       }
     }
 
@@ -211,7 +213,7 @@
     //   }
     // }
 
-    
+
 
 
 
@@ -240,14 +242,16 @@
     // 练习5（口答）：为什么手写函数里要用闭包保存 timer？（不用闭包会怎样）
     // 答案：不用闭包，每次调用都会新建一个 timer，就"记不住"上一次的定时器，防抖失效
 
-    function debounce(fn,delay){
-      let timer=number;
-      return ([...args])=>{
-        setTimeout(() => {
-          fn.apply(this,args)
+    function debounce(fn, delay) {
+      let timer = null
+      return (...args) => {
+        if(timer)clearTimeout(timer)
+        timer =setTimeout(() => {
+          fn.apply(this, args)
         }, delay);
       }
     }
   </script>
 </body>
+
 </html>
